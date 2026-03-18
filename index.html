@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Curso</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#05060f;
+  color:white;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 30px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.progress{
+  background:#0f2f22;
+  color:#37d67a;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+/* LAYOUT */
+.container{
+  display:flex;
+  height:calc(100vh - 65px);
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:300px;
+  background:#070810;
+  padding:20px;
+  border-right:1px solid rgba(255,255,255,0.05);
+}
+
+.section-title{
+  font-size:12px;
+  color:#888;
+  margin:20px 0 10px;
+}
+
+.aula{
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.25s;
+  display:flex;
+  flex-direction:column;
+}
+
+.aula span{
+  font-size:12px;
+  color:#aaa;
+  margin-top:4px;
+}
+
+.aula:hover{
+  background:rgba(255,255,255,0.05);
+}
+
+.aula.ativa{
+  background:linear-gradient(135deg,#5a4bff,#7a5cff);
+  box-shadow:0 0 20px rgba(90,75,255,0.6);
+}
+
+/* CONTENT */
+.content{
+  flex:1;
+  padding:30px;
+}
+
+/* TABS */
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+  background-color: #18181a;
+  border-radius: 13px;
+  width: fit-content;
+  padding: 5px;
+}
+
+.tabs button{
+  background:#11121c;
+  border:1px solid rgba(255,255,255,0.05);
+  color:#aaa;
+  padding:8px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.tabs button.active,
+.tabs button:hover{
+  background:#1a1b2e;
+  color:white;
+}
+
+/* VIDEO */
+.player{
+  background:linear-gradient(135deg,#1c1f4a,#020617);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+video{
+  width:100%;
+  border-radius:12px;
+}
+
+/* FLASHCARD */
+.flashcard{
+  background:#0b0d1a;
+  padding:20px;
+  border-radius:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div><strong>Desenvolvimento Web Fullstack</strong></div>
+  <div class="progress">✔ <span id="progresso"></span>%</div>
+</div>
+
+<div class="container">
+
+  <aside class="sidebar">
+
+    <div class="section-title">CONTEÚDO DO CURSO</div>
+
+    <div class="section-title">Fundamentos da Web</div>
+
+    <div class="aula ativa" onclick="trocarVideo('video1')">
+      Como a web funciona
+      <span>10:24</span>
+    </div>
+
+    <div class="aula" onclick="trocarVideo('video2')">
+      HTML5 Semântico
+      <span>15:30</span>
+    </div>
+
+    <div class="section-title">React Moderno</div>
+
+    <div class="aula" onclick="trocarVideo('video3')">
+      Componentes e Props
+      <span>22:15</span>
+    </div>
+
+  </aside>
+
+  <main class="content">
+
+    <div class="tabs">
+      <button class="active" onclick="mostrarTab('video')">▶ Videoaula</button>
+      <button onclick="mostrarTab('flashcards')">📚 Flashcards</button>
+    </div>
+
+    <div id="video">
+      <div class="player">
+        // Troque o src abaixo pelos seus vídeos locais ou do YouTube
+        <iframe id="player"
+            width="100%"
+            height="500"
+            src="https://www.youtube.com/embed/KHocb5VgrFI"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+      </div>
+    </div>
+    <div>
+      <button onclick="concluirAula()">Concluir Aula</button>
+    </div>
+
+    <div id="flashcards" style="display:none;">
+      <div class="flashcard">
+        <h2>Flashcards</h2>
+        <p>Git é um sistema de controle de versão.</p>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+
+function mostrarTab(tab){
+  document.getElementById('video').style.display = tab === 'video' ? 'block' : 'none';
+  document.getElementById('flashcards').style.display = tab === 'flashcards' ? 'block' : 'none';
+}
+
+function trocarVideo(video){
+
+  const player = document.getElementById('player');
+
+  // se for youtube
+  if(video.includes("youtube")){
+    player.src = video;
+  }else{
+    player.src = "videos/" + video + ".mp4";
+  }
+
+  document.querySelectorAll('.aula').forEach(el => el.classList.remove('ativa'));
+  event.currentTarget.classList.add('ativa');
+}
+
+function concluirAula(){
+  let progresso = parseInt(document.getElementById('progresso').innerText) || 0;
+  if(progresso < 100){
+    progresso += 25; // Incrementa 25% a cada aula concluída
+    document.getElementById('progresso').innerText = progresso;
+  }
+  localStorage.setItem('progresso', progresso);
+  localStorage.setItem('aulaAtual', document.querySelector('.aula.ativa').innerText.trim());
+}
+if (localStorage.getItem('progresso')) {
+  document.getElementById('progresso').innerText = localStorage.getItem('progresso');
+} else {
+  document.getElementById('progresso').innerText = '0';
+}
+</script>
+
+</body>
+</html>
